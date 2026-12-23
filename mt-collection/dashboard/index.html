@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dashboard MT Collection · mockup (data uji)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#1d4e89;--blue2:#265782;--or:#e4610f;--ink:#1b2433;--mut:#566070;--line:#e1e6ee;--line2:#edf0f5;--bg:#f2f5f9}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:'Nunito',system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:14px;line-height:20px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--blue)}
+.app{display:flex;min-height:100%}
+.nav{width:236px;flex:none;background:var(--blue);color:#fff;padding:20px 14px;display:flex;flex-direction:column;gap:20px;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:10px;padding:0 6px}
+.logo{width:36px;height:36px;border-radius:9px;background:var(--or);display:grid;place-items:center;font-weight:800;font-size:15px}
+.brand b{display:block;font-size:16px;line-height:20px}.brand span{font-size:12px;color:#c3d3e8}
+.menu{display:flex;flex-direction:column;gap:3px}
+.menu button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 12px;border:0;border-radius:8px;background:none;color:#d6e2f2;font-size:14px;font-weight:700}
+.menu button:hover{background:var(--blue2);color:#fff}
+.menu button.on{background:#fff;color:var(--blue)}
+.menu .badge{margin-left:auto;background:var(--or);color:#fff;font-size:11px;line-height:16px;padding:1px 7px;border-radius:999px}
+.menu button.on .badge{background:#fde3d2;color:#93400b}
+.me{margin-top:auto;border-top:1px solid #3a6797;padding:14px 6px 0;font-size:12.5px;line-height:18px;color:#c3d3e8}.me b{color:#fff;display:block}
+.main{flex:1;min-width:0;padding:24px 30px 48px;display:flex;flex-direction:column;gap:18px}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px}
+h1{margin:0;font-size:25px;line-height:32px;font-weight:800}
+.sub{margin:3px 0 0;color:var(--mut)}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.pill{background:#fdecdf;color:#8f3d0c;font-size:12px;font-weight:800;padding:5px 10px;border-radius:999px}
+.btn{height:38px;padding:0 14px;border:1px solid #cfd8e5;border-radius:8px;background:#fff;font-weight:700;font-size:13.5px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.btn:hover{border-color:#9fb3cf}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.or{background:var(--or);border-color:var(--or);color:#fff}
+.btn.sm{height:30px;padding:0 10px;font-size:12.5px;border-radius:7px}
+.btn.warn{color:#93400b;border-color:#f0c9b0}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.seg{display:flex;border:1px solid #cfd8e5;border-radius:8px;overflow:hidden;background:#fff}
+.seg button{height:36px;padding:0 14px;border:0;border-left:1px solid #cfd8e5;background:#fff;font-size:13px;font-weight:700}
+.seg button:first-child{border-left:0}
+.seg button.on{background:var(--blue);color:#fff;font-weight:800}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px 17px;display:flex;flex-direction:column;gap:3px;text-align:left}
+button.kpi:hover{border-color:#9fb3cf}
+.kpi .l{font-size:12.5px;line-height:17px;font-weight:700;color:var(--mut)}
+.kpi .v{font-size:22px;line-height:28px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpi .s{font-size:12.5px;line-height:17px;color:var(--mut)}
+.kpi.a{background:var(--blue);border-color:var(--blue);color:#fff}.kpi.a .l,.kpi.a .s{color:#d6e2f2}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:17px 19px}
+.ch{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:12px}
+.ch h2{margin:0;font-size:17px;line-height:22px;font-weight:800}
+.ch .r{font-size:12.5px;color:var(--mut)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:13px;line-height:18px;background:#fff}
+th{text-align:left;font-weight:800;color:var(--mut);font-size:11px;letter-spacing:.04em;text-transform:uppercase;padding:10px 12px;border-bottom:1px solid var(--line);background:#f7f9fc;white-space:nowrap}
+td{padding:10px 12px;border-bottom:1px solid var(--line2);vertical-align:top}
+tbody tr:last-child td{border-bottom:0}
+tbody tr.klik{cursor:pointer}tbody tr.klik:hover td{background:#f6f9fd}
+tfoot td{border-top:1px solid var(--line);font-weight:800;background:#f7f9fc}
+.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.t2 b{display:block}.t2 span{font-size:12px;color:var(--mut)}
+.chip{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11.5px;line-height:18px;font-weight:800;white-space:nowrap}
+.c-selesai,.c-ok,.c-aktif{background:#e3f4ea;color:#17683a}.c-sedang{background:#e6eefb;color:#1d4e89}.c-belum,.c-off{background:#f0f2f5;color:#4d5665}
+.c-lewat,.c-part,.c-selisih{background:#fdecdf;color:#93400b}.c-cek{background:#fff4d6;color:#7a5300}
+.bar{display:flex;align-items:center;gap:8px}.bar i{flex:1;height:8px;border-radius:4px;background:#e6ebf2;min-width:60px;position:relative;overflow:hidden}.bar i b{position:absolute;left:0;top:0;bottom:0;background:var(--blue);border-radius:4px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:18px;align-items:start}
+.al{display:flex;gap:12px;padding:11px 0;border-top:1px solid var(--line2);width:100%;text-align:left;border-left:0;border-right:0;border-bottom:0;background:none}
+.al:hover b{color:var(--blue)}
+.al .k{flex:none;width:106px}.al b{display:block;font-size:13.5px;line-height:19px}.al span.d{display:block;font-size:13px;line-height:18px;color:var(--mut)}
+.row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line2);font-size:13px;line-height:18px}.row span.d{color:var(--mut)}
+.filt{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:13px;align-items:center}
+.fc{height:34px;padding:0 13px;border-radius:999px;border:1px solid #cfd8e5;background:#fff;font-size:13px;font-weight:800}
+.fc.on{background:var(--blue);border-color:var(--blue);color:#fff}
+select.inp,input.inp{height:38px;padding:0 11px;border:1px solid #cfd8e5;border-radius:8px;background:#fff;font-size:13.5px}
+.note{margin:12px 0 0;font-size:12.5px;line-height:18px;color:var(--mut)}
+.ups{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px}
+.drop{border:1.5px dashed #9fb3cf;border-radius:10px;background:#f6f9fd;padding:20px 14px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
+.drop.on{border-color:var(--blue);background:#eaf1fb}
+.stats{display:flex;flex-wrap:wrap;gap:18px;margin-bottom:14px}.stats span b{font-size:20px;margin-right:4px}
+.dim{position:fixed;inset:0;background:rgba(15,25,45,.45);display:flex;align-items:center;justify-content:center;padding:20px;z-index:30}
+.dlg{width:100%;max-width:560px;max-height:calc(100vh - 40px);overflow:auto;background:#fff;border-radius:14px;padding:20px 22px;display:flex;flex-direction:column;gap:14px}
+.dlg h2{margin:0;font-size:18px;line-height:24px}
+.ph{width:100%;aspect-ratio:4/3;border-radius:10px;background:#eef2f7;display:grid;place-items:center;color:var(--mut);font-size:13px;text-align:center;padding:10px;position:relative;overflow:hidden}
+.ph svg{position:absolute;inset:0;width:100%;height:100%}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px;font-size:13px;line-height:18px}.kv span{color:var(--mut)}.kv b{display:block}
+.acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.x{width:36px;height:36px;border:0;border-radius:8px;background:#f0f2f5;font-size:18px;font-weight:800}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1b2433;color:#fff;padding:10px 16px;border-radius:10px;font-weight:700;font-size:13.5px;z-index:40;max-width:calc(100% - 32px)}
+.lbl{display:flex;flex-direction:column;gap:6px;font-size:12.5px;font-weight:800;color:var(--mut)}
+.rad{display:flex;flex-wrap:wrap;gap:10px}
+.rad label{display:flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid #cfd8e5;border-radius:8px;background:#fff;font-size:13.5px;font-weight:700;cursor:pointer}
+.rad label.on{border:1.5px solid var(--blue);background:#f0f5fc;font-weight:800}
+.mtop{display:none}
+@media (max-width:860px){
+  .app{flex-direction:column}
+  .nav{width:auto;height:auto;position:static;padding:12px 14px;gap:12px}
+  .nav .menu{display:none}.nav.buka .menu{display:flex}.me{display:none}
+  .mtop{display:inline-flex;margin-left:auto;color:var(--ink)}
+  .brand{width:100%}
+  .main{padding:18px 14px 40px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+<input type="file" id="fileIn" accept=".xlsx,.xls,.csv" hidden>
+<script>
+const D = {"col": [{"u": "910001", "n": "Salesman Cirebon 1", "ar": "Cirebon", "sync": "14:06", "tokoAll": 20, "last": ["22 Des, 16:40", "Kasir Cirebon"]}, {"u": "910002", "n": "Salesman Cirebon 2", "ar": "Cirebon", "sync": "11:25", "tokoAll": 15, "last": ["22 Des, 16:05", "Kasir Cirebon"]}, {"u": "910003", "n": "Salesman Cirebon 3", "ar": "Cirebon", "sync": "11:16", "tokoAll": 15, "last": ["22 Des, 16:52", "Kasir Cirebon"]}, {"u": "910004", "n": "Salesman Cirebon 4", "ar": "Cirebon", "sync": "14:13", "tokoAll": 14, "last": ["22 Des, 17:10", "Kasir Cirebon"]}, {"u": "920005", "n": "Salesman Kudus 5", "ar": "Kudus", "sync": "10:32", "tokoAll": 48, "last": ["19 Des, 15:30", "Kasir Kudus"]}, {"u": "920006", "n": "Salesman Kudus 6", "ar": "Kudus", "sync": "07:58", "tokoAll": 3, "last": ["–", "–"]}, {"u": "920007", "n": "Salesman Kudus 7", "ar": "Kudus", "sync": "07:40", "tokoAll": 3, "last": ["–", "–"]}, {"u": "920008", "n": "Salesman Kudus 8", "ar": "Kudus", "sync": "08:15", "tokoAll": 4, "last": ["–", "–"]}, {"u": "920009", "n": "Salesman Kudus 9", "ar": "Kudus", "sync": "09:53", "tokoAll": 3, "last": ["22 Des, 15:12", "Kasir Kudus"]}], "vis": [{"kode": "C9000006", "toko": "TOKO UJI 006", "al": "Jl. Uji No. 6", "u": "910001", "st": "selesai", "ci": "08:12", "co": "08:31", "cat": "Tukar 2 faktur", "tkPlan": 2, "tkDone": 2, "tgPlan": 0, "tgN": 0}, {"kode": "C9000044", "toko": "TOKO UJI 044", "al": "Jl. Uji No. 44", "u": "910001", "st": "selesai", "ci": "09:05", "co": "09:40", "cat": "Tukar 2 faktur", "tkPlan": 2, "tkDone": 2, "tgPlan": 0, "tgN": 0}, {"kode": "C9000071", "toko": "TOKO UJI 071", "al": "Jl. Uji No. 71", "u": "910001", "st": "sedang", "ci": "14:05", "co": "", "cat": "Tukar 1 faktur, tagih 3 faktur", "tkPlan": 1, "tkDone": 0, "tgPlan": 3, "tgN": 6737274}, {"kode": "C9000086", "toko": "TOKO UJI 086", "al": "Jl. Uji No. 86", "u": "910001", "st": "belum", "ci": "", "co": "", "cat": "", "tkPlan": 0, "tkDone": 0, "tgPlan": 0, "tgN": 0}, {"kode": "C9000036", "toko": "TOKO UJI 036", "al": "Jl. Uji No. 36", "u": "910002", "st": "selesai", "ci": "08:40", "co": "09:22", "cat": "Tukar 5 faktur", "tkPlan": 5, "tkDone": 5, "tgPlan": 0, "tgN": 0}, {"kode": "C9000037", "toko": "TOKO UJI 037", "al": "Jl. Uji No. 36", "u": "910002", "st": "selesai", "ci": "09:25", "co": "09:41", "cat": "Tukar 2 faktur, tagih 1 faktur", "tkPlan": 2, "tkDone": 2, "tgPlan": 1, "tgN": 128288}, {"kode": "C9000089", "toko": "TOKO UJI 089", "al": "Jl. Uji No. 89", "u": "910002", "st": "selesai", "ci": "10:30", "co": "11:24", "cat": "Tukar 4 faktur, tagih 4 faktur", "tkPlan": 4, "tkDone": 4, "tgPlan": 4, "tgN": 9007547}, {"kode": "C9000098", "toko": "TOKO UJI 098", "al": "Jl. Uji No. 98", "u": "910003", "st": "selesai", "ci": "08:55", "co": "09:48", "cat": "Tukar 2 faktur, tagih 4 faktur (partial)", "tkPlan": 2, "tkDone": 2, "tgPlan": 4, "tgN": 4875886}, {"kode": "C9000109", "toko": "TOKO UJI 109", "al": "Jl. Uji No. 109", "u": "910003", "st": "selesai", "ci": "10:20", "co": "11:05", "cat": "Tukar 3 faktur, tagih 4 faktur", "tkPlan": 3, "tkDone": 3, "tgPlan": 4, "tgN": 7179986}, {"kode": "C9000110", "toko": "TOKO UJI 110", "al": "Jl. Uji No. 109", "u": "910003", "st": "lewat", "ci": "11:12", "co": "11:15", "cat": "Pemilik Tidak Ada Ditempat", "tkPlan": 2, "tkDone": 0, "tgPlan": 2, "tgN": 1346183}, {"kode": "C9000090", "toko": "TOKO UJI 090", "al": "Jl. Uji No. 90", "u": "910004", "st": "selesai", "ci": "09:10", "co": "10:02", "cat": "Tukar 4 faktur, tagih 2 faktur", "tkPlan": 4, "tkDone": 4, "tgPlan": 2, "tgN": 4387461}, {"kode": "C9000119", "toko": "TOKO UJI 119", "al": "Jl. Uji No. 119", "u": "910004", "st": "sedang", "ci": "14:12", "co": "", "cat": "Tukar 3 faktur, tagih 2 faktur", "tkPlan": 3, "tkDone": 0, "tgPlan": 2, "tgN": 762932}, {"kode": "C9000120", "toko": "TOKO UJI 120", "al": "Jl. Uji No. 119", "u": "910004", "st": "belum", "ci": "", "co": "", "cat": "", "tkPlan": 1, "tkDone": 0, "tgPlan": 1, "tgN": 1288340}, {"kode": "C9000008", "toko": "TOKO UJI 008", "al": "Jl. Uji No. 8", "u": "920005", "st": "selesai", "ci": "08:20", "co": "08:38", "cat": "Kunjungan saja", "tkPlan": 0, "tkDone": 0, "tgPlan": 0, "tgN": 0}, {"kode": "C9000017", "toko": "TOKO UJI 017", "al": "Jl. Uji No. 17", "u": "920005", "st": "selesai", "ci": "09:02", "co": "09:15", "cat": "Kunjungan saja", "tkPlan": 0, "tkDone": 0, "tgPlan": 0, "tgN": 0}, {"kode": "C9000027", "toko": "TOKO UJI 027", "al": "Jl. Uji No. 27", "u": "920005", "st": "selesai", "ci": "10:10", "co": "10:31", "cat": "Kunjungan saja", "tkPlan": 0, "tkDone": 0, "tgPlan": 0, "tgN": 0}, {"kode": "C9000076", "toko": "TOKO UJI 076", "al": "Jl. Uji No. 76", "u": "920005", "st": "belum", "ci": "", "co": "", "cat": "", "tkPlan": 0, "tkDone": 0, "tgPlan": 0, "tgN": 0}, {"kode": "C9000081", "toko": "TOKO UJI 081", "al": "Jl. Uji No. 81", "u": "920005", "st": "belum", "ci": "", "co": "", "cat": "", "tkPlan": 0, "tkDone": 0, "tgPlan": 0, "tgN": 0}, {"kode": "C9000015", "toko": "TOKO UJI 015", "al": "Jl. Uji No. 15", "u": "920006", "st": "belum", "ci": "", "co": "", "cat": "", "tkPlan": 0, "tkDone": 0, "tgPlan": 0, "tgN": 0}, {"kode": "C9000003", "toko": "TOKO UJI 003", "al": "Jl. Uji No. 3", "u": "920009", "st": "selesai", "ci": "09:30", "co": "09:52", "cat": "Kunjungan saja", "tkPlan": 0, "tkDone": 0, "tgPlan": 0, "tgN": 0}], "pays": [{"id": 0, "kode": "C9000037", "u": "910002", "toko": "TOKO UJI 037", "no": "7700000037", "n": 128288, "pot": 0, "tf": 0, "cash": 128288, "sisa": 0, "jam": "09:38", "tglf": "2026-09-15", "jt": "2026-10-15", "part": "", "janji": ""}, {"id": 1, "kode": "C9000089", "u": "910002", "toko": "TOKO UJI 089", "no": "7700000119", "n": 2600970, "pot": 224127, "tf": 2376843, "cash": 0, "sisa": 0, "jam": "11:20", "tglf": "2026-06-27", "jt": "2026-07-27", "part": "", "janji": ""}, {"id": 2, "kode": "C9000089", "u": "910002", "toko": "TOKO UJI 089", "no": "7700000121", "n": 5521953, "pot": 0, "tf": 3848893, "cash": 1673060, "sisa": 0, "jam": "11:20", "tglf": "2026-09-15", "jt": "2026-10-15", "part": "", "janji": ""}, {"id": 3, "kode": "C9000089", "u": "910002", "toko": "TOKO UJI 089", "no": "7700000128", "n": 881062, "pot": 0, "tf": 0, "cash": 881062, "sisa": 0, "jam": "11:20", "tglf": "2026-10-07", "jt": "2026-11-06", "part": "", "janji": ""}, {"id": 4, "kode": "C9000089", "u": "910002", "toko": "TOKO UJI 089", "no": "7700000129", "n": 3562, "pot": 0, "tf": 0, "cash": 3562, "sisa": 0, "jam": "11:20", "tglf": "2026-10-23", "jt": "2026-11-22", "part": "", "janji": ""}, {"id": 5, "kode": "C9000098", "u": "910003", "toko": "TOKO UJI 098", "no": "7700000241", "n": 759542, "pot": 0, "tf": 0, "cash": 759542, "sisa": 0, "jam": "09:44", "tglf": "2026-08-24", "jt": "2026-09-23", "part": "Uang Toko Belum Cukup", "janji": "30 Des 2026"}, {"id": 6, "kode": "C9000098", "u": "910003", "toko": "TOKO UJI 098", "no": "7700000246", "n": 2866123, "pot": 0, "tf": 0, "cash": 2053576, "sisa": 812547, "jam": "09:44", "tglf": "2026-10-07", "jt": "2026-11-06", "part": "Uang Toko Belum Cukup", "janji": "30 Des 2026"}, {"id": 7, "kode": "C9000098", "u": "910003", "toko": "TOKO UJI 098", "no": "7700000249", "n": 16877, "pot": 0, "tf": 0, "cash": 0, "sisa": 16877, "jam": "09:44", "tglf": "2026-10-22", "jt": "2026-11-21", "part": "Uang Toko Belum Cukup", "janji": "30 Des 2026"}, {"id": 8, "kode": "C9000098", "u": "910003", "toko": "TOKO UJI 098", "no": "7700000250", "n": 1233344, "pot": 0, "tf": 0, "cash": 0, "sisa": 1233344, "jam": "09:44", "tglf": "2026-10-24", "jt": "2026-11-23", "part": "Uang Toko Belum Cukup", "janji": "30 Des 2026"}, {"id": 9, "kode": "C9000109", "u": "910003", "toko": "TOKO UJI 109", "no": "7700000262", "n": 59147, "pot": 59147, "tf": 0, "cash": 0, "sisa": 0, "jam": "11:01", "tglf": "2026-10-14", "jt": "2026-11-04", "part": "", "janji": ""}, {"id": 10, "kode": "C9000109", "u": "910003", "toko": "TOKO UJI 109", "no": "7700000263", "n": 3573349, "pot": 171782, "tf": 3401567, "cash": 0, "sisa": 0, "jam": "11:01", "tglf": "2026-10-28", "jt": "2026-11-18", "part": "", "janji": ""}, {"id": 11, "kode": "C9000109", "u": "910003", "toko": "TOKO UJI 109", "no": "7700000268", "n": 2573530, "pot": 0, "tf": 2573530, "cash": 0, "sisa": 0, "jam": "11:01", "tglf": "2026-10-30", "jt": "2026-11-20", "part": "", "janji": ""}, {"id": 12, "kode": "C9000109", "u": "910003", "toko": "TOKO UJI 109", "no": "7700000269", "n": 973960, "pot": 0, "tf": 973960, "cash": 0, "sisa": 0, "jam": "11:01", "tglf": "2026-11-07", "jt": "2026-11-28", "part": "", "janji": ""}, {"id": 13, "kode": "C9000090", "u": "910004", "toko": "TOKO UJI 090", "no": "7700000146", "n": 3329009, "pot": 0, "tf": 0, "cash": 3329009, "sisa": 0, "jam": "09:58", "tglf": "2026-10-31", "jt": "2026-11-30", "part": "", "janji": ""}, {"id": 14, "kode": "C9000090", "u": "910004", "toko": "TOKO UJI 090", "no": "7700000147", "n": 1058452, "pot": 0, "tf": 0, "cash": 1058452, "sisa": 0, "jam": "09:58", "tglf": "2026-10-31", "jt": "2026-11-30", "part": "", "janji": ""}], "kw": [{"kode": "C9000089", "u": "910002", "toko": "TOKO UJI 089", "jenis": "Rafaksi", "no": "KW-UJI-001", "prog": "Rafaksi Wafer Nabati 110 Gr", "per": "1-30 Nov 2026", "nom": 224127, "jam": "11:20"}, {"kode": "C9000109", "u": "910003", "toko": "TOKO UJI 109", "jenis": "Customer Promo", "no": "KW-UJI-002", "prog": "Customer Promo Nabati RCE 110 Gr", "per": "1-30 Nov 2026", "nom": 230929, "jam": "11:01"}]};
+const HARI = 'Rabu, 23 Des 2026';
+const rp = n => 'Rp ' + Math.round(n).toLocaleString('id-ID');
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+const tg = s => { const d = new Date(s + 'T00:00:00'); return d.getDate() + ' ' + ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'][d.getMonth()] + ' ' + d.getFullYear(); };
+const COL = Object.fromEntries(D.col.map(c => [c.u, c]));
+const nm = u => COL[u] ? COL[u].n : u;
+const KEY = 'mt-dashboard-mockup-1';
+const AWAL = () => ({ view:'main', area:'Semua', kSt:'Semua', kU:'', pSt:{}, kwSt:{}, akun:{}, up:[
+  { w:'17 Des 2026, 15:20', f:'RO_CRB_MT_141226.xlsx', j:'JKS / master toko', h:'64 toko aktif, 112 Closed dilewati', o:'Admin' },
+  { w:'17 Des 2026, 15:22', f:'RO_Dec_Kudus.xlsx', j:'JKS / master toko', h:'61 toko', o:'Admin' },
+  { w:'17 Des 2026, 15:30', f:'akun_collector.xlsx', j:'Akun collector', h:'9 akun', o:'Admin' },
+  { w:'5 Des 2026, 08:10', f:'aging_crb_051226.xlsx', j:'Aging + status tukar', h:'408 faktur', o:'Admin' }],
+  agingCrb:'5 Des 2026', agingKds:'', rj:'faktur', rU:'', rA:'Semua', extra:[] });
+let S = AWAL(); try { const x = JSON.parse(localStorage.getItem(KEY)); if (x && x.view) S = Object.assign(AWAL(), x); } catch (e) {}
+let M = null, CEK = null, toastT = 0, navBuka = false;   // M: dialog terbuka, CEK: file yang sedang dicek
+const simpan = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const toast = t => { let el = document.querySelector('.toast'); if (!el) { el = document.createElement('div'); el.className = 'toast'; el.setAttribute('role', 'status'); document.body.appendChild(el); } el.textContent = t; clearTimeout(toastT); toastT = setTimeout(() => el.remove(), 2600); };
+const chip = (k, t) => `<span class="chip c-${k}">${t}</span>`;
+const ST = { selesai:'Selesai', sedang:'Sedang dikunjungi', belum:'Belum', lewat:'Dilewati' };
+const IC = {
+  main:'<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>',
+  kunj:'<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+  bayar:'<rect x="2.5" y="5.5" width="19" height="13" rx="2"/><path d="M2.5 10h19M6 15h4"/>',
+  setor:'<path d="M4 20h16M6 16V10M10 16V10M14 16V10M18 16V10M3 8l9-5 9 5z"/>',
+  upload:'<path d="M12 16V4M7 9l5-5 5 5M4 20h16"/>',
+  akun:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18 14.6c1.8.7 3 2.4 3.5 5.4"/>',
+  rekap:'<path d="M12 4v11M7 10l5 5 5-5M4 20h16"/>', menu:'<path d="M4 7h16M4 12h16M4 17h16"/>' };
+const ic = (k, s = 18) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
+
+/* ---------- data sesuai filter area ---------- */
+const inArea = u => S.area === 'Semua' || (COL[u] && COL[u].ar === S.area);
+const cols = () => D.col.filter(c => inArea(c.u));
+const vis = () => D.vis.filter(v => inArea(v.u));
+const pays = () => D.pays.filter(p => inArea(p.u));
+const kws = () => D.kw.filter(k => inArea(k.u));
+const sum = (a, f) => a.reduce((s, x) => s + f(x), 0);
+const tot = () => { const p = pays(); return { n:sum(p, x => x.n), cash:sum(p, x => x.cash), tf:sum(p, x => x.tf), pot:sum(p, x => x.pot), sisa:sum(p, x => x.sisa) }; };
+const cnt = s => vis().filter(v => v.st === s).length;
+const cashU = u => sum(D.pays.filter(p => p.u === u), x => x.cash);
+const akunAktif = u => S.akun[u] !== 'off';
+const pSt = p => S.pSt[p.id] || (p.sisa ? 'part' : 'cek');
+const PST = { cek:'Belum dicek', ok:'Cocok SAP', selisih:'Ada selisih', part:'Partial' };
+
+/* ---------- kerangka ---------- */
+const MENU = [['main','Ringkasan hari ini','main'],['kunj','Kunjungan','kunj'],['bayar','Pembayaran & potongan','bayar'],['setor','Setoran ke kasir','setor'],['upload','Upload data','upload'],['akun','Akun collector','akun'],['rekap','Rekap & download','rekap']];
+const JUDUL = { main:['Ringkasan hari ini', 'Semua collector MT, ' + HARI], kunj:['Kunjungan', 'Check in, check out dan toko yang dilewati'], bayar:['Pembayaran & potongan', 'Hanya Cash dan Transfer Mandiri. Potongan dicatat terpisah dengan kwitansinya.'],
+  setor:['Setoran ke kasir', 'Cash yang dipegang collector dibanding yang sudah disetor'], upload:['Upload data', 'Data dari AR yang dipakai app HP collector'], akun:['Akun collector', 'Siapa saja yang bisa masuk ke app HP dan dashboard'], rekap:['Rekap & download', 'Rekap untuk AR, per hari atau per periode'] };
+function render() {
+  const belumCek = pays().filter(p => pSt(p) === 'cek').length + kws().filter(k => !S.kwSt[k.no]).length;
+  const nav = `<nav class="nav${navBuka ? ' buka' : ''}" aria-label="Menu dashboard">
+    <div class="brand"><div class="logo">MT</div><div><b>MT Collection</b><span>Dashboard AR &amp; admin</span></div>
+      <button class="btn sm mtop" data-a="navt" aria-expanded="${navBuka}">${ic('menu', 16)} Menu</button></div>
+    <div class="menu">${MENU.map(([k, t, i]) => `<button class="${S.view === k ? 'on' : ''}" data-a="go" data-v="${k}"${S.view === k ? ' aria-current="page"' : ''}>${ic(i)}<span>${esc(t)}</span>${k === 'bayar' && belumCek ? `<span class="badge">${belumCek}</span>` : ''}</button>`).join('')}</div>
+    <div class="me"><b>Admin</b>Semua area</div></nav>`;
+  const [j, s] = JUDUL[S.view];
+  const top = `<div class="top"><div><h1>${esc(j)}</h1><p class="sub">${esc(s)}</p></div><div class="tools"><span class="pill">Data contoh</span>
+    <button class="btn" data-a="tgl">${HARI}</button>
+    <div class="seg" role="group" aria-label="Area">${['Semua','Cirebon','Kudus'].map(a => `<button class="${S.area === a ? 'on' : ''}" data-a="area" data-v="${a}" aria-pressed="${S.area === a}">${a === 'Semua' ? 'Semua area' : a}</button>`).join('')}</div></div></div>`;
+  document.getElementById('app').innerHTML = nav + `<main class="main">${top}${V[S.view]()}</main>` + (M ? DLG[M.t]() : '');
+  simpan();
+}
+const kpi = (l, v, s, o = {}) => `<${o.a ? 'button' : 'div'} class="kpi${o.acc ? ' a' : ''}"${o.a ? ` data-a="${o.a}" data-v="${o.v || ''}"` : ''}><span class="l">${l}</span><span class="v">${v}</span><span class="s">${s}</span></${o.a ? 'button' : 'div'}>`;
+const card = (h, r, body) => `<section class="card"><div class="ch"><h2>${h}</h2>${r ? `<span class="r">${r}</span>` : ''}</div>${body}</section>`;
+const t2 = (a, b) => `<div class="t2"><b>${esc(a)}</b><span>${esc(b)}</span></div>`;
+
+/* ---------- layar ---------- */
+const V = {};
+V.main = () => {
+  const T = tot(), vv = vis(), tkD = sum(vv, v => v.tkDone), tkP = sum(vv, v => v.tkPlan), cu = cols().filter(c => cashU(c.u));
+  const rows = cols().map(c => { const vs = D.vis.filter(v => v.u === c.u), sl = vs.filter(v => v.st === 'selesai').length, n = vs.length, ci = vs.map(v => v.ci).filter(Boolean).sort()[0];
+    const pu = D.pays.filter(p => p.u === c.u), late = n && !ci;
+    return `<tr class="klik" data-a="kuser" data-v="${c.u}" title="Lihat kunjungan ${esc(c.n)}"><td>${t2(c.n, c.u + ' · ' + c.ar)}</td><td>${ci || '–'}</td>
+      <td>${n ? `<div class="bar"><i><b style="width:${Math.round(100 * sl / n)}%"></b></i><strong>${sl}/${n}</strong></div>` : '<span style="color:var(--mut)">Tidak ada JKS hari ini</span>'}</td>
+      <td class="n">${vs.filter(v => v.st === 'lewat').length || '–'}</td><td class="n">${sum(vs, v => v.tkPlan) ? sum(vs, v => v.tkDone) + '/' + sum(vs, v => v.tkPlan) : '–'}</td>
+      <td class="n">${sum(pu, p => p.cash) ? rp(sum(pu, p => p.cash)) : '–'}</td><td class="n">${sum(pu, p => p.tf) ? rp(sum(pu, p => p.tf)) : '–'}</td><td class="n">${sum(pu, p => p.pot) ? rp(sum(pu, p => p.pot)) : '–'}</td>
+      <td style="${late ? 'color:#93400b;font-weight:800' : ''}">${c.sync}${late ? ' · belum check in' : ''}</td></tr>`; }).join('');
+  const AL = [];
+  const pg = {}; pays().filter(p => p.sisa && !S.pSt[p.id]).forEach(p => { (pg[p.kode] = pg[p.kode] || []).push(p); });
+  Object.values(pg).forEach(g => AL.push(['part', 'Partial', g[0].toko + ' · ' + nm(g[0].u), `Sisa ${rp(sum(g, x => x.sisa))} di ${g.length} faktur. Alasan: ${g[0].part}. Janji bayar ${g[0].janji}.`, 'bayar']));
+  vv.filter(v => v.st === 'lewat').forEach(v => AL.push(['lewat', 'Dilewati', v.toko + ' · ' + nm(v.u), `${v.cat}. ${v.tgPlan} faktur ${rp(v.tgN)} belum tertagih.`, 'kunj']));
+  cu.forEach(c => AL.push(['cek', 'Cash di tangan', c.n, `${rp(cashU(c.u))} belum disetor ke kasir.`, 'setor']));
+  const kb = kws().filter(k => !S.kwSt[k.no]); if (kb.length) AL.push(['cek', 'Potongan', kb.length + ' kwitansi belum dicek', kb.map(k => k.jenis + ' ' + rp(k.nom)).join(' dan ') + '. Cocokkan dengan program sebelum diteruskan ke AP.', 'bayar']);
+  cols().filter(c => D.vis.some(v => v.u === c.u) && !D.vis.some(v => v.u === c.u && v.ci)).forEach(c => AL.push(['selisih', 'Belum mulai', c.n, `Sinkron terakhir ${c.sync}, belum ada check in.`, 'kunj']));
+  const al = AL.map(([k, l, t, d, g]) => `<button class="al" data-a="go" data-v="${g}"><span class="k">${chip(k, l)}</span><span><b>${esc(t)}</b><span class="d">${esc(d)}</span></span></button>`).join('') || '<p class="note">Tidak ada yang perlu ditindaklanjuti.</p>';
+  const dt = [['Aging Cirebon', S.agingCrb === '23 Des 2026' ? 'Di-upload hari ini' : 'aging_crb_051226.xlsx · 408 faktur', S.agingCrb === '23 Des 2026' ? chip('ok', 'Hari ini') : chip('lewat', '18 hari lalu')],
+    ['Aging Kudus', S.agingKds ? 'Di-upload hari ini' : 'Belum pernah di-upload', S.agingKds ? chip('ok', 'Hari ini') : chip('lewat', 'Kosong')], ['JKS Desember', '125 toko · berlaku s/d 2 Jan 2027', chip('ok', 'Aktif')], ['Akun collector', D.col.filter(c => akunAktif(c.u)).length + ' akun aktif', chip('ok', 'Aktif')]]
+    .map(([a, b, c]) => `<div class="row"><span><b>${a}</b><br><span class="d">${b}</span></span><span>${c}</span></div>`).join('');
+  return `<div class="kpis">${kpi('Kunjungan selesai', `${cnt('selesai')} / ${vv.length} toko`, `${cnt('sedang')} sedang · ${cnt('lewat')} dilewati · ${cnt('belum')} belum`, { acc:1, a:'go', v:'kunj' })}
+    ${kpi('Tertagih hari ini', rp(T.cash + T.tf), `Cash ${rp(T.cash)} · Transfer ${rp(T.tf)}`, { a:'go', v:'bayar' })}${kpi('Potongan toko', rp(T.pot), `${kws().length} kwitansi`, { a:'go', v:'bayar' })}
+    ${kpi('Tukar faktur', `${tkD} / ${tkP} faktur`, 'Sisanya di toko yang belum dikunjungi', { a:'go', v:'kunj' })}${kpi('Cash belum disetor', rp(T.cash), `Dipegang ${cu.length} collector`, { a:'go', v:'setor' })}</div>
+    ${card('Collector hari ini', 'Diperbarui 14:30 · ketuk baris untuk lihat kunjungannya', `<div class="tw"><table style="min-width:980px"><thead><tr><th>Collector</th><th>Check in pertama</th><th>Toko selesai</th><th class="n">Dilewati</th><th class="n">Tukar faktur</th><th class="n">Cash</th><th class="n">Transfer Mandiri</th><th class="n">Potongan</th><th>Sinkron terakhir</th></tr></thead><tbody>${rows}</tbody>
+    <tfoot><tr><td>Total</td><td><br></td><td>${cnt('selesai')}/${vv.length}</td><td class="n">${cnt('lewat')}</td><td class="n">${tkD}/${tkP}</td><td class="n">${rp(T.cash)}</td><td class="n">${rp(T.tf)}</td><td class="n">${rp(T.pot)}</td><td><br></td></tr></tfoot></table></div>`)}
+    <div class="grid2">${card('Perlu ditindaklanjuti', AL.length + ' hal', al)}${card('Status data', '<a href="#" data-a="go" data-v="upload">Upload data</a>', dt)}</div>`;
+};
+const lama = (a, b) => { if (!a || !b) return '–'; const m = (+b.slice(0, 2) * 60 + +b.slice(3)) - (+a.slice(0, 2) * 60 + +a.slice(3)); return m + ' menit'; };
+V.kunj = () => {
+  const all = vis(), L = all.filter(v => (S.kSt === 'Semua' || v.st === S.kSt) && (!S.kU || v.u === S.kU)).sort((a, b) => (a.ci || '99').localeCompare(b.ci || '99'));
+  const fc = [['Semua', 'Semua', all.length], ...['selesai','sedang','lewat','belum'].map(s => [s, ST[s], all.filter(v => v.st === s).length])];
+  const rows = L.map(v => `<tr><td>${v.ci || '–'}</td><td>${v.co || (v.st === 'sedang' ? 'berjalan' : '–')}</td><td>${lama(v.ci, v.co)}</td><td>${t2(v.toko, v.kode)}</td><td>${esc(nm(v.u))}</td><td>${chip(v.st, ST[v.st])}</td>
+    <td>${v.st === 'lewat' ? `<b style="color:#93400b">Alasan:</b> ${esc(v.cat)}<br><button class="btn sm" data-a="fototoko" data-v="${v.kode}" style="margin-top:6px">Lihat foto toko</button>` : esc(v.cat) || '<span style="color:var(--mut)">Belum dikunjungi</span>'}</td></tr>`).join('');
+  return `<div class="kpis">${fc.slice(1).map(([k, t, n]) => kpi(t, n + ' toko', { selesai:'Sudah check out', sedang:'Check in, belum check out', lewat:'Dengan alasan dan foto', belum:'Masih di JKS hari ini' }[k], { a:'kst', v:k })).join('')}</div>
+  ${card('Kunjungan hari ini', L.length + ' dari ' + all.length + ' toko', `<div class="filt">${fc.map(([k, t, n]) => `<button class="fc${S.kSt === k ? ' on' : ''}" data-a="kst" data-v="${k}" aria-pressed="${S.kSt === k}">${t} (${n})</button>`).join('')}
+    <select class="inp" data-i="kU" aria-label="Collector" style="margin-left:auto"><option value="">Semua collector</option>${cols().map(c => `<option value="${c.u}"${S.kU === c.u ? ' selected' : ''}>${esc(c.n)}</option>`).join('')}</select></div>
+    <div class="tw"><table style="min-width:980px"><thead><tr><th>Check in</th><th>Check out</th><th>Lama</th><th>Toko</th><th>Collector</th><th>Status</th><th>Kegiatan / alasan</th></tr></thead><tbody>${rows || '<tr><td colspan="7" style="color:var(--mut)">Tidak ada kunjungan dengan filter ini.</td></tr>'}</tbody></table></div>
+    <p class="note">Jam diambil dari HP collector. Kunjungan di bawah 3 menit akan ditandai setelah GPS check in tersedia.</p>`)}`;
+};
+V.bayar = () => {
+  const T = tot(), P = pays();
+  const rows = P.map(p => { const s = pSt(p); return `<tr><td>${p.jam}</td><td>${t2(p.toko, nm(p.u))}</td><td>${t2(p.no, 'JT ' + tg(p.jt))}</td><td class="n">${rp(p.n)}</td><td class="n">${p.cash ? rp(p.cash) : '–'}</td><td class="n">${p.tf ? rp(p.tf) : '–'}</td>
+    <td class="n">${p.pot ? rp(p.pot) : '–'}</td><td class="n">${p.sisa ? rp(p.sisa) : '–'}</td><td>${chip(s, PST[s])}</td><td><button class="btn sm" data-a="bukti" data-v="${p.id}">${p.tf || p.pot ? 'Lihat bukti' : 'Periksa'}</button></td></tr>`; }).join('');
+  const kr = kws().map(k => `<tr><td>${t2(k.toko, nm(k.u))}</td><td>${esc(k.jenis)}</td><td>${esc(k.no)}</td><td>${esc(k.prog)}</td><td>${esc(k.per)}</td><td class="n">${rp(k.nom)}</td><td>${S.kwSt[k.no] ? chip(S.kwSt[k.no] === 'ok' ? 'ok' : 'selisih', S.kwSt[k.no] === 'ok' ? 'Diteruskan ke AP' : 'Dikembalikan') : chip('cek', 'Belum dicek')}</td><td><button class="btn sm" data-a="kwbuka" data-v="${esc(k.no)}">Lihat kwitansi</button></td></tr>`).join('');
+  const cek = P.filter(p => pSt(p) === 'cek').length;
+  return `<div class="kpis">${kpi('Total tagihan dibayar', rp(T.n), `${P.length} faktur`)}${kpi('Cash', rp(T.cash), 'Dipegang collector sampai disetor')}${kpi('Transfer Mandiri', rp(T.tf), 'Cek mutasi rekening')}${kpi('Potongan toko', rp(T.pot), kws().length + ' kwitansi')}${kpi('Sisa partial', rp(T.sisa), T.sisa ? 'Janji bayar 30 Des 2026' : 'Tidak ada')}</div>
+  ${card('Pembayaran per faktur', cek ? cek + ' faktur belum dicek AR' : 'Semua sudah dicek', `<div class="tw"><table style="min-width:1100px"><thead><tr><th>Jam</th><th>Toko / collector</th><th>No. faktur</th><th class="n">Tagihan</th><th class="n">Cash</th><th class="n">Transfer Mandiri</th><th class="n">Potongan</th><th class="n">Sisa</th><th>Status AR</th><th>Bukti</th></tr></thead><tbody>${rows || '<tr><td colspan="10" style="color:var(--mut)">Belum ada pembayaran di area ini.</td></tr>'}</tbody>
+  <tfoot><tr><td><br></td><td>Total</td><td>${P.length} faktur</td><td class="n">${rp(T.n)}</td><td class="n">${rp(T.cash)}</td><td class="n">${rp(T.tf)}</td><td class="n">${rp(T.pot)}</td><td class="n">${rp(T.sisa)}</td><td><br></td><td><br></td></tr></tfoot></table></div>`)}
+  ${card('Potongan toko (claim)', 'Dicek AR sebelum diteruskan ke AP', `<div class="tw"><table style="min-width:960px"><thead><tr><th>Toko / collector</th><th>Jenis</th><th>No. kwitansi</th><th>Program / produk</th><th>Periode</th><th class="n">Nominal</th><th>Status</th><th>Foto</th></tr></thead><tbody>${kr || '<tr><td colspan="8" style="color:var(--mut)">Tidak ada potongan.</td></tr>'}</tbody></table></div>`)}`;
+};
+const RIW = [['22 Des 2026, 17:10', '910004', 4215300, 0, 'Kasir Cirebon'], ['22 Des 2026, 16:52', '910003', 1980450, 0, 'Kasir Cirebon'], ['22 Des 2026, 16:40', '910001', 2500000, 3640120, 'Kasir Cirebon'], ['22 Des 2026, 16:05', '910002', 860000, 0, 'Kasir Cirebon'], ['22 Des 2026, 15:12', '920009', 0, 0, 'Kasir Kudus']];
+V.setor = () => {
+  const T = tot(), C = cols();
+  const rows = C.map(c => { const x = cashU(c.u), s = sumSetor(c.u); return `<tr><td>${t2(c.n, c.u + ' · ' + c.ar)}</td><td class="n">${x ? rp(x) : '–'}</td><td class="n">${s ? rp(s) : '–'}</td><td class="n">${x - s > 0 ? `<b style="color:#93400b">${rp(x - s)}</b>` : '–'}</td><td>${(S.extra.find(e => e.u === c.u) || {}).w || c.last[0]}</td><td>${(S.extra.find(e => e.u === c.u) || {}).k || c.last[1]}</td></tr>`; }).join('');
+  const riw = [...S.extra.map(e => [e.w, e.u, e.c, 0, e.k]), ...RIW].filter(r => inArea(r[1])).map(r => `<tr><td>${r[0]}</td><td>${esc(nm(r[1]))}</td><td class="n">${rp(r[2])}</td><td class="n">${r[3] ? rp(r[3]) : '–'}</td><td>${r[4]}</td><td><button class="btn sm" data-a="ttd" data-v="${r[1]}">Lihat tanda tangan</button></td></tr>`).join('');
+  const sd = sum(C, c => sumSetor(c.u)), bl = sum(C, c => Math.max(0, cashU(c.u) - sumSetor(c.u)));
+  return `<div class="kpis">${kpi('Cash diterima hari ini', rp(T.cash), `Dari ${C.filter(c => cashU(c.u)).length} collector`, { acc:1 })}${kpi('Sudah disetor', rp(sd), 'Setoran hari ini')}${kpi('Belum disetor', rp(bl), 'Masih dipegang collector')}${kpi('Transfer Mandiri dari toko', rp(T.tf), 'Langsung ke rekening, tidak disetor')}</div>
+  ${card('Cash per collector', 'Setoran dicatat collector di app saat kasir tanda tangan', `<div class="tw"><table style="min-width:860px"><thead><tr><th>Collector</th><th class="n">Cash diterima hari ini</th><th class="n">Sudah disetor</th><th class="n">Belum disetor</th><th>Setoran terakhir</th><th>Kasir</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td>Total</td><td class="n">${rp(T.cash)}</td><td class="n">${rp(sd)}</td><td class="n">${rp(bl)}</td><td><br></td><td><br></td></tr></tfoot></table></div>
+    <div class="acts" style="margin-top:12px"><button class="btn" data-a="simsetor">Coba: Salesman setor sekarang</button></div>`)}
+  ${card('Riwayat setoran', 'Angka contoh', `<div class="tw"><table style="min-width:820px"><thead><tr><th>Waktu</th><th>Collector</th><th class="n">Cash ke kasir</th><th class="n">Lewat transfer Mandiri</th><th>Kasir</th><th>Tanda tangan</th></tr></thead><tbody>${riw}</tbody></table></div>`)}`;
+};
+const sumSetor = u => sum(S.extra.filter(e => e.u === u), e => e.c);
+const UPL = { aging:['Aging + status tukar faktur', 'Tiap pagi. App HP mengambil data ini saat collector login.', 'Kode toko, No. faktur, Tgl faktur, Jatuh tempo, Nominal, Sisa, Target tukar, Realisasi tukar, Jadwal bayar, Seasonal, Keterangan'],
+  jks:['JKS / master toko', 'Tiap bulan, dari file RO per depo.', 'Customer, Nama toko, Alamat, Salesman, Day Visit, Freq. Visit, Status'],
+  akun:['Akun collector', 'Tambah, ubah atau nonaktifkan akun sekaligus.', 'ID karyawan, Nama, Area, Peran, Aktif'] };
+V.upload = () => {
+  const kartu = Object.entries(UPL).map(([k, [j, d, c]]) => `<section class="card" style="display:flex;flex-direction:column"><div class="ch"><h2>${j}</h2></div><p class="note" style="margin:-4px 0 12px">${d}</p>
+    <div class="drop" data-drop="${k}"><span style="color:var(--blue)">${ic('upload', 26)}</span><b>Tarik file Excel ke sini</b><button class="btn or" data-a="pilih" data-v="${k}">Pilih file</button></div>
+    <p class="note"><b style="color:var(--ink)">Kolom wajib:</b> ${c}</p>
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:8px;font-size:12.5px"><span style="color:var(--mut)">${(S.up.find(u => u.j.startsWith(j.split(' ')[0])) || {}).f || 'Belum ada'}</span><a href="#" data-a="contoh" data-v="${k}" style="font-weight:800">Unduh contoh format</a></div></section>`).join('');
+  const cek = CEK ? `<section class="card"><div class="ch"><h2>Cek file sebelum disimpan</h2><span class="r">${chip('sedang', esc(CEK.f))}</span></div>
+    <div class="stats">${CEK.stats.map(([n, t, c]) => `<span><b style="color:${c || 'var(--ink)'}">${n}</b>${t}</span>`).join('')}</div>
+    <div class="tw"><table style="min-width:760px"><thead><tr><th>Baris</th><th>Data</th><th>Masalah</th><th>Tindakan</th></tr></thead><tbody>${CEK.err.map(e => `<tr><td>${e[0]}</td><td>${esc(e[1])}</td><td>${esc(e[2])}</td><td>${chip(e[3] === 'Dilewati' ? 'lewat' : 'cek', e[3])}</td></tr>`).join('')}</tbody></table></div>
+    <p class="note">Mockup: isi file belum benar-benar dibaca. Angka di atas contoh hasil cek.</p>
+    <div class="acts" style="margin-top:12px"><button class="btn" data-a="batalup">Batal</button><button class="btn pri" data-a="simpanup">Simpan ${CEK.ok} baris</button></div></section>` : '';
+  return `<div class="ups">${kartu}</div>${cek}
+  ${card('Riwayat upload', '', `<div class="tw"><table style="min-width:760px"><thead><tr><th>Waktu</th><th>File</th><th>Jenis</th><th>Hasil</th><th>Oleh</th></tr></thead><tbody>${S.up.map(u => `<tr><td>${u.w}</td><td>${esc(u.f)}</td><td>${u.j}</td><td>${u.h}</td><td>${u.o}</td></tr>`).join('')}</tbody></table></div>`)}`;
+};
+V.akun = () => {
+  const rows = cols().map(c => { const on = akunAktif(c.u); return `<tr><td>${c.u}</td><td><b>${esc(c.n)}</b></td><td>${c.ar}</td><td>Collector / SMD</td><td class="n">${c.tokoAll}</td><td>${on ? chip('aktif', 'Aktif') : chip('off', 'Nonaktif')}</td><td>${on ? 'Hari ini ' + c.sync : '–'}</td>
+    <td><div style="display:flex;flex-wrap:wrap;gap:6px"><button class="btn sm" data-a="reset" data-v="${c.u}"${on ? '' : ' disabled'}>Reset sandi</button><button class="btn sm${on ? ' warn' : ''}" data-a="toggleakun" data-v="${c.u}">${on ? 'Nonaktifkan' : 'Aktifkan'}</button></div></td></tr>`; }).join('');
+  return `${card('Collector', `<button class="btn or sm" data-a="tambahakun">+ Tambah akun</button>`, `<div class="tw"><table style="min-width:980px"><thead><tr><th>ID karyawan</th><th>Nama</th><th>Area</th><th>Peran</th><th class="n">Toko JKS</th><th>Status</th><th>Terakhir dipakai</th><th>Aksi</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <p class="note">Collector masuk ke app HP pakai ID karyawan dan kata sandi sendiri. Reset sandi membuat sandi sementara yang wajib diganti saat login.</p>`)}
+  ${card('Admin & AR dashboard', '', `<div class="tw"><table style="min-width:640px"><thead><tr><th>Nama</th><th>Email</th><th>Peran</th><th>Status</th></tr></thead><tbody><tr><td><b>Admin</b></td><td>[EMAIL]</td><td>Admin</td><td>${chip('aktif', 'Aktif')}</td></tr><tr><td>[NAMA AR CIREBON]</td><td>[EMAIL]</td><td>AR · lihat &amp; upload</td><td>${chip('belum', 'Diundang')}</td></tr><tr><td>[NAMA AR KUDUS]</td><td>[EMAIL]</td><td>AR · lihat &amp; upload</td><td>${chip('belum', 'Diundang')}</td></tr></tbody></table></div>`)}`;
+};
+const RK = {
+  faktur:{ t:'Per faktur (18 kolom, untuk AR)', h:['Tanggal','ID','Nama','Kode Toko','Nama Toko','Kegiatan','No. Faktur','Tgl Faktur','Jatuh Tempo','Tagihan','Cash','Transfer Mandiri','Potongan','Sisa','Tgl Janji Bayar','Keterangan','Check In','Check Out'],
+    r:() => [...pays().map(p => { const v = D.vis.find(x => x.kode === p.kode) || {}; return ['23/12/2026', p.u, nm(p.u), p.kode, p.toko, 'Penagihan', p.no, tg(p.tglf), tg(p.jt), p.n, p.cash, p.tf, p.pot, p.sisa, p.sisa ? '30/12/2026' : '', p.part, v.ci || '', v.co || '']; }),
+      ...vis().filter(v => v.st === 'lewat').map(v => ['23/12/2026', v.u, nm(v.u), v.kode, v.toko, 'Dilewati', '', '', '', '', '', '', '', '', '', v.cat, v.ci, v.co])] },
+  kunj:{ t:'Per kunjungan', h:['Tanggal','ID','Nama','Kode Toko','Nama Toko','Status','Check In','Check Out','Lama (menit)','Kegiatan / alasan'],
+    r:() => vis().map(v => ['23/12/2026', v.u, nm(v.u), v.kode, v.toko, ST[v.st], v.ci, v.co, lama(v.ci, v.co).replace(' menit', '').replace('–', ''), v.cat]) },
+  setor:{ t:'Setoran kasir', h:['Waktu','ID','Nama','Cash ke kasir','Lewat transfer Mandiri','Kasir'], r:() => [...S.extra.map(e => [e.w, e.u, nm(e.u), e.c, 0, e.k]), ...RIW].filter(r => inArea(r[1])).map(r => r.length === 6 ? r : [r[0], r[1], nm(r[1]), r[2], r[3], r[4]]) },
+  pot:{ t:'Potongan untuk AP', h:['Tanggal','ID','Nama','Kode Toko','Nama Toko','Jenis','No. Kwitansi','Program','Periode','Nominal','Status AR'], r:() => kws().map(k => ['23/12/2026', k.u, nm(k.u), k.kode, k.toko, k.jenis, k.no, k.prog, k.per, k.nom, S.kwSt[k.no] === 'ok' ? 'Diteruskan ke AP' : S.kwSt[k.no] ? 'Dikembalikan' : 'Belum dicek']) } };
+const rkRows = () => RK[S.rj].r().filter(r => !S.rU || r[1] === S.rU);
+V.rekap = () => {
+  const R = RK[S.rj], rows = rkRows(), NUM = ['Tagihan','Cash','Transfer Mandiri','Potongan','Sisa','Nominal','Cash ke kasir','Lewat transfer Mandiri','Lama (menit)'];
+  const f = (h, i, x) => typeof x === 'number' ? (x ? x.toLocaleString('id-ID') : '0') : esc(x);
+  return `${card('Buat rekap', '', `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;align-items:end">
+    <label class="lbl">Dari tanggal<input class="inp" value="23 Des 2026"></label><label class="lbl">Sampai tanggal<input class="inp" value="23 Des 2026"></label>
+    <label class="lbl">Collector<select class="inp" data-i="rU"><option value="">Semua collector</option>${cols().map(c => `<option value="${c.u}"${S.rU === c.u ? ' selected' : ''}>${esc(c.n)}</option>`).join('')}</select></label></div>
+    <div style="margin-top:16px"><div class="lbl" style="margin-bottom:8px">Jenis rekap</div><div class="rad" role="radiogroup" aria-label="Jenis rekap">${Object.entries(RK).map(([k, v]) => `<label class="${S.rj === k ? 'on' : ''}"><input type="radio" name="rj" data-a="rj" data-v="${k}"${S.rj === k ? ' checked' : ''}> ${v.t}</label>`).join('')}</div></div>
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-top:18px"><span style="color:var(--mut);font-size:13px">${rows.length} baris · ${R.h.length} kolom · area ${S.area === 'Semua' ? 'semua' : S.area}</span>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" data-a="salin">Salin ke clipboard</button><button class="btn or" data-a="unduh">Download Excel (CSV)</button></div></div>`)}
+  ${card('Isi rekap', 'Geser ke kanan untuk semua kolom', `<div class="tw"><table style="min-width:${R.h.length * 120}px"><thead><tr>${R.h.map(h => `<th class="${NUM.includes(h) ? 'n' : ''}">${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((x, i) => `<td class="${NUM.includes(R.h[i]) ? 'n' : ''}">${f(R.h[i], i, x) || '<br>'}</td>`).join('')}</tr>`).join('') || `<tr><td colspan="${R.h.length}" style="color:var(--mut)">Tidak ada data.</td></tr>`}</tbody></table></div>`)}`;
+};
+
+/* ---------- dialog ---------- */
+const DLG = {};
+const fotoContoh = (judul, baris) => `<div class="ph" role="img" aria-label="${esc(judul)}"><svg viewBox="0 0 400 300" aria-hidden="true"><rect width="400" height="300" fill="#e8edf4"/><rect x="70" y="38" width="260" height="224" rx="6" fill="#fff" stroke="#c9d3e1"/><text x="90" y="72" font-size="15" font-weight="800" fill="#1b2433" font-family="Nunito,sans-serif">${esc(judul.toUpperCase())}</text>${baris.map((b, i) => `<text x="90" y="${104 + i * 26}" font-size="12" fill="#566070" font-family="Nunito,sans-serif">${esc(b)}</text>`).join('')}</svg></div>`;
+DLG.bukti = () => { const p = D.pays.find(x => x.id === M.id), s = pSt(p), jenis = p.tf ? 'Bukti transfer Mandiri' : p.pot ? 'Kwitansi potongan' : 'Pembayaran cash';
+  return `<div class="dim" data-a="tutup"><div class="dlg" role="dialog" aria-modal="true" aria-label="${jenis}" data-stop="1"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2>${jenis}</h2><button class="x" data-a="tutup" aria-label="Tutup">×</button></div>
+  ${p.tf || p.pot ? fotoContoh(p.tf ? 'Transfer Mandiri' : 'Kwitansi', p.tf ? ['Ke: PT Kaldu Sari Nabati Indonesia', 'Nominal: ' + rp(p.tf), 'Waktu: 23/12/2026 ' + p.jam, '(contoh, foto asli dari HP collector)'] : ['Potongan: ' + rp(p.pot), 'Toko: ' + p.toko, '(contoh, foto asli dari HP collector)']) : '<p class="note" style="margin:0">Pembayaran cash tidak punya foto bukti. Cocokkan dengan setoran kasir.</p>'}
+  <div class="kv"><div><span>Toko</span><b>${esc(p.toko)}</b></div><div><span>Collector</span><b>${esc(nm(p.u))}</b></div><div><span>No. faktur</span><b>${p.no}</b></div><div><span>Jam</span><b>${p.jam}, 23 Des 2026</b></div>
+  <div><span>Tagihan</span><b>${rp(p.n)}</b></div><div><span>Cash</span><b>${p.cash ? rp(p.cash) : '–'}</b></div><div><span>Transfer Mandiri</span><b>${p.tf ? rp(p.tf) : '–'}</b></div><div><span>Potongan</span><b>${p.pot ? rp(p.pot) : '–'}</b></div>
+  ${p.sisa ? `<div><span>Sisa</span><b style="color:#93400b">${rp(p.sisa)}</b></div><div><span>Alasan partial</span><b>${esc(p.part)} · janji ${p.janji}</b></div>` : ''}</div>
+  <div>Status sekarang: ${chip(s, PST[s])}</div>
+  <div class="acts"><button class="btn" data-a="pset" data-v="selisih">Ada selisih</button><button class="btn pri" data-a="pset" data-v="ok">Cocok dengan SAP</button></div></div></div>`; };
+DLG.kw = () => { const k = D.kw.find(x => x.no === M.no);
+  return `<div class="dim" data-a="tutup"><div class="dlg" role="dialog" aria-modal="true" aria-label="Kwitansi potongan" data-stop="1"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2>Kwitansi ${esc(k.no)}</h2><button class="x" data-a="tutup" aria-label="Tutup">×</button></div>
+  ${fotoContoh('Kwitansi', ['No: ' + k.no, k.jenis + ': ' + rp(k.nom), k.prog, 'Periode ' + k.per, '(contoh, foto asli dari HP collector)'])}
+  <div class="kv"><div><span>Toko</span><b>${esc(k.toko)}</b></div><div><span>Collector</span><b>${esc(nm(k.u))}</b></div><div><span>Jenis</span><b>${esc(k.jenis)}</b></div><div><span>Nominal</span><b>${rp(k.nom)}</b></div><div><span>Program</span><b>${esc(k.prog)}</b></div><div><span>Periode</span><b>${esc(k.per)}</b></div></div>
+  <div class="acts"><button class="btn" data-a="kwset" data-v="balik">Kembalikan ke collector</button><button class="btn pri" data-a="kwset" data-v="ok">Teruskan ke AP</button></div></div></div>`; };
+DLG.info = () => `<div class="dim" data-a="tutup"><div class="dlg" role="dialog" aria-modal="true" aria-label="${esc(M.h)}" data-stop="1"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2>${esc(M.h)}</h2><button class="x" data-a="tutup" aria-label="Tutup">×</button></div>${M.body}<div class="acts"><button class="btn pri" data-a="tutup">Tutup</button></div></div></div>`;
+DLG.tambah = () => `<div class="dim" data-a="tutup"><div class="dlg" role="dialog" aria-modal="true" aria-label="Tambah akun" data-stop="1"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2>Tambah akun collector</h2><button class="x" data-a="tutup" aria-label="Tutup">×</button></div>
+  <label class="lbl">ID karyawan<input class="inp" id="na_id" inputmode="numeric" placeholder="Contoh: 910099"></label><label class="lbl">Nama<input class="inp" id="na_nm" placeholder="Nama lengkap"></label>
+  <label class="lbl">Area<select class="inp" id="na_ar"><option>Cirebon</option><option>Kudus</option></select></label>
+  <p class="note" style="margin:0">Sandi sementara dibuat otomatis dan wajib diganti saat pertama login. Toko JKS ikut dari upload JKS berikutnya.</p>
+  <div class="acts"><button class="btn" data-a="tutup">Batal</button><button class="btn pri" data-a="simpanakun">Simpan akun</button></div></div></div>`;
+
+/* ---------- aksi ---------- */
+const A = {
+  go(v) { S.view = v; M = null; navBuka = false; render(); scrollTo(0, 0); },
+  navt() { navBuka = !navBuka; render(); },
+  area(v) { S.area = v; if (S.kU && !inArea(S.kU)) S.kU = ''; if (S.rU && !inArea(S.rU)) S.rU = ''; render(); },
+  tgl() { toast('Mockup: tanggal lain belum ada datanya'); },
+  kuser(v) { S.kU = v; S.kSt = 'Semua'; A.go('kunj'); },
+  kst(v) { S.kSt = v; if (S.view !== 'kunj') A.go('kunj'); else render(); },
+  fototoko(v) { const x = D.vis.find(y => y.kode === v); M = { t:'info', h:'Foto toko: ' + x.toko, body: fotoContoh('Foto toko', ['Alasan: ' + x.cat, 'Jam: ' + x.ci + ', 23 Des 2026', 'Collector: ' + nm(x.u), '(contoh, foto asli dari HP collector)']) }; render(); },
+  bukti(v) { M = { t:'bukti', id:+v }; render(); },
+  pset(v) { S.pSt[M.id] = v; M = null; render(); toast(v === 'ok' ? 'Ditandai cocok dengan SAP' : 'Ditandai ada selisih, collector diberi tahu'); },
+  kwbuka(v) { M = { t:'kw', no:v }; render(); },
+  kwset(v) { S.kwSt[M.no] = v; M = null; render(); toast(v === 'ok' ? 'Kwitansi diteruskan ke AP' : 'Kwitansi dikembalikan ke collector'); },
+  ttd(v) { M = { t:'info', h:'Tanda tangan kasir', body: `<div class="ph" role="img" aria-label="Contoh tanda tangan"><svg viewBox="0 0 400 300" aria-hidden="true"><rect width="400" height="300" fill="#fff"/><path d="M80 190c30-60 50-70 60-40s-10 50 10 20 40-80 60-30 10 40 40 0 50-20 70 10" fill="none" stroke="#1b2433" stroke-width="3" stroke-linecap="round"/><line x1="70" y1="220" x2="330" y2="220" stroke="#c9d3e1"/></svg></div><p class="note" style="margin:0">Setoran ${esc(nm(v))}. Gambar contoh: tanda tangan asli diambil dari layar HP collector.</p>` }; render(); },
+  simsetor() { const u = '910004', c = cashU(u) - sumSetor(u); if (c <= 0) return toast('Cash Salesman sudah disetor semua'); const d = new Date(); S.extra.unshift({ u, c, k:'Kasir Cirebon', w:'23 Des 2026, ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') }); render(); toast('Contoh: setoran ' + rp(c) + ' dari Salesman Cirebon 4 masuk'); },
+  pilih(v) { const fi = document.getElementById('fileIn'); fi.value = ''; fi.onchange = () => fi.files[0] && cekFile(v, fi.files[0].name); fi.click(); },
+  contoh(v) { const h = { aging:UPL.aging[2], jks:UPL.jks[2], akun:UPL.akun[2] }[v].split(', '); unduh('contoh_format_' + v + '.csv', [h]); },
+  batalup() { CEK = null; render(); },
+  simpanup() { const d = new Date(); S.up.unshift({ w:'23 Des 2026, ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'), f:CEK.f, j:UPL[CEK.k][0], h:CEK.ok + ' baris disimpan', o:'Admin' });
+    if (CEK.k === 'aging') { if (/kds|kudus/i.test(CEK.f)) S.agingKds = '23 Des 2026'; else S.agingCrb = '23 Des 2026'; } toast(CEK.ok + ' baris tersimpan. App HP memakai data ini saat collector login berikutnya.'); CEK = null; render(); },
+  reset(v) { M = { t:'info', h:'Sandi sementara untuk ' + nm(v), body:`<p style="margin:0">Sandi sementara: <b style="font-size:18px;letter-spacing:.06em">${Math.random().toString(36).slice(2, 8).toUpperCase()}</b></p><p class="note" style="margin:0">Mockup: sandi ini contoh. Di app asli, sandi diberikan langsung ke collector dan wajib diganti saat login.</p>` }; render(); },
+  toggleakun(v) { S.akun[v] = akunAktif(v) ? 'off' : 'on'; render(); toast(nm(v) + (akunAktif(v) ? ' diaktifkan lagi' : ' dinonaktifkan, tidak bisa login di HP')); },
+  tambahakun() { M = { t:'tambah' }; render(); },
+  simpanakun() { const id = document.getElementById('na_id').value.trim(), n = document.getElementById('na_nm').value.trim(); if (!id || !n) return toast('Isi ID karyawan dan nama dulu'); M = null; render(); toast('Mockup: akun ' + n + ' (' + id + ') tersimpan'); },
+  rj(v) { S.rj = v; render(); },
+  salin() { const t = [RK[S.rj].h, ...rkRows()].map(r => r.join('\t')).join('\n'); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('Disalin. Tempel di Excel.'), () => toast('Browser menolak menyalin, pakai Download')); },
+  unduh() { unduh('rekap_' + S.rj + '_23des2026.csv', [RK[S.rj].h, ...rkRows()]); },
+  tutup() { M = null; render(); }
+};
+let DL = null; if (window.claude && claude.use) claude.use('downloads').then(x => { DL = x; }, () => {});
+async function unduh(nama, rows) { const csv = '\ufeff' + rows.map(r => r.map(x => { const s = String(x ?? ''); return /[;"\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }).join(';')).join('\r\n');
+  if (DL) { try { await DL.save({ filename:nama, data:csv }); return toast('File ' + nama + ' disimpan'); } catch (e) { return toast('Download dibatalkan'); } }
+  if (window.claude) return toast('Download belum tersedia di tampilan ini');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type:'text/csv;charset=utf-8' })); a.download = nama; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); toast('File ' + nama + ' diunduh'); }
+function cekFile(k, f) {
+  const C = { aging:{ stats:[[412, ' baris terbaca'], [410, ' siap disimpan', '#17683a'], [2, ' dilewati', '#93400b'], [57, ' faktur sisa berubah', '#1d4e89'], [31, ' faktur baru']], ok:410,
+      err:[['12', '7799990001 · C9999999', 'Kode toko tidak ada di master toko', 'Dilewati'], ['87', '7799990002 · C9000098', 'Jatuh tempo kosong', 'Dilewati'], ['203', '7700000250 · C9000098', 'Faktur sudah ada, sisa berubah setelah pembayaran partial', 'Diperbarui']] },
+    jks:{ stats:[[188, ' baris terbaca'], [64, ' toko aktif', '#17683a'], [112, ' Closed dilewati', '#93400b'], [12, ' tanpa hari kunjungan', '#93400b']], ok:64, err:[['5', 'C9000001 · TOKO UJI 001', 'Ganti salesman: 910001 → 910002', 'Diperbarui'], ['41', 'C9999999', 'Status Closed', 'Dilewati']] },
+    akun:{ stats:[[10, ' baris terbaca'], [9, ' akun sama', '#17683a'], [1, ' akun baru', '#1d4e89']], ok:10, err:[['10', '910099 · [NAMA BARU]', 'Akun baru, sandi sementara dibuat', 'Diperbarui']] } }[k];
+  CEK = { k, f, ...C }; render(); setTimeout(() => { const el = document.querySelector('.stats'); el && el.scrollIntoView({ behavior:'smooth', block:'center' }); }, 30);
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (!b) return; if (b.dataset.a === 'tutup' && b.classList.contains('dim') && e.target.closest('[data-stop]')) return;
+  if (b.disabled) return; if (b.tagName === 'A') e.preventDefault(); const f = A[b.dataset.a]; if (f) f(b.dataset.v); });
+document.addEventListener('change', e => { const i = e.target.dataset.i; if (i) { S[i] = e.target.value; render(); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && M) A.tutup(); });
+document.addEventListener('dragover', e => { const d = e.target.closest('[data-drop]'); if (d) { e.preventDefault(); d.classList.add('on'); } });
+document.addEventListener('dragleave', e => { const d = e.target.closest('[data-drop]'); if (d) d.classList.remove('on'); });
+document.addEventListener('drop', e => { const d = e.target.closest('[data-drop]'); if (!d) return; e.preventDefault(); const f = e.dataTransfer.files[0]; if (f) cekFile(d.dataset.drop, f.name); });
+render();
+</script>
+</body>
+</html>
