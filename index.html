@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MT Collection</title>
+<meta name="theme-color" content="#1d4e89">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'Nunito',system-ui,sans-serif;background:#f2f5f9;color:#1b2433;line-height:1.5}
+header{background:#1d4e89;color:#fff;padding:36px 20px 44px}
+.w{max-width:960px;margin:0 auto}
+.logo{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:11px;background:#e4610f;font-weight:800;margin-bottom:14px}
+h1{margin:0 0 6px;font-size:30px;line-height:1.2}
+header p{margin:0;color:#d6e2f2;max-width:640px}
+main{padding:0 20px 48px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:-24px}
+a.card{display:flex;flex-direction:column;gap:6px;background:#fff;border:1px solid #e1e6ee;border-radius:14px;padding:20px;text-decoration:none;color:inherit}
+a.card:hover{border-color:#9fb3cf}
+.card b{font-size:18px}.card span{color:#566070;font-size:14px}
+.card i{font-style:normal;margin-top:6px;color:#1d4e89;font-weight:800;font-size:14px}
+.note{margin-top:24px;background:#fdecdf;color:#7a3409;border-radius:12px;padding:14px 16px;font-size:14px}
+</style>
+</head>
+<body>
+<header><div class="w"><div class="logo">MT</div><h1>MT Collection</h1><p>Aplikasi penagihan dan tukar faktur toko modern trade: app untuk collector di HP dan dashboard untuk AR.</p></div></header>
+<main><div class="w">
+<div class="grid">
+<a class="card" href="app/"><b>App HP collector</b><span>Versi uji coba untuk dipakai di HP: check in, tukar faktur, penagihan cash dan transfer Mandiri, foto bukti dari kamera.</span><i>Buka app →</i></a>
+<a class="card" href="dashboard/"><b>Dashboard AR</b><span>Mockup klik: ringkasan harian, kunjungan, pembayaran dan potongan, setoran, upload data, akun, rekap Excel.</span><i>Buka dashboard →</i></a>
+<a class="card" href="mockup/"><b>Mockup app (layar HP)</b><span>Mockup klik dengan menu "Loncat ke alur" untuk menunjukkan setiap alur ke tim.</span><i>Buka mockup →</i></a>
+</div>
+<div class="note"><b>Data uji.</b> Semua nama toko, salesman, nomor faktur dan nominal di sini sudah disamarkan, bukan data asli. Data yang diisi tersimpan di browser masing-masing, belum ada server.</div>
+</div></main>
+</body>
+</html>
